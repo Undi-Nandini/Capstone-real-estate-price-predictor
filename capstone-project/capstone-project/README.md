@@ -1,4 +1,4 @@
-# 🏠 Real Estate Price Prediction — Capstone Project
+# Real Estate Price Prediction — Capstone Project
 
 An end-to-end data science project that predicts residential property prices
 from property features, served through a REST API with a web frontend,

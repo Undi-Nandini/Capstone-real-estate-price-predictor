@@ -1,0 +1,60 @@
+# Reference Kubernetes manifest for the backend API.
+# STATUS: Designed for horizontal scale-out, NOT deployed to a live cluster
+# for this submission. Included to demonstrate how the containerized backend
+# (see infrastructure/docker/Dockerfile.backend) would be deployed at scale.
+# To actually run this: build/push the image, point `image:` at your registry,
+# then `kubectl apply -f infrastructure/kubernetes/`.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: real-estate-api
+  labels:
+    app: real-estate-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: real-estate-api
+  template:
+    metadata:
+      labels:
+        app: real-estate-api
+    spec:
+      containers:
+        - name: real-estate-api
+          image: real-estate-api:latest  # replace with your registry image
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: real-estate-api-service
+spec:
+  selector:
+    app: real-estate-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer

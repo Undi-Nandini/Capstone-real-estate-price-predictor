@@ -1,0 +1,11 @@
+# Example Prometheus scrape configuration.
+# This is a REFERENCE config, not a deployed/running instance.
+# To use: run Prometheus with this config alongside the running API.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "real_estate_api"
+    static_configs:
+      - targets: ["backend:8000"]
+    metrics_path: /metrics

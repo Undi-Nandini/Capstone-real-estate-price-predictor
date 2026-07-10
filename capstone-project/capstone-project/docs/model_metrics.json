@@ -1,0 +1,26 @@
+{
+  "best_model": "XGBoost",
+  "all_results": [
+    {
+      "model": "LinearRegression",
+      "mae": 698844.39,
+      "mape_pct": 10.74,
+      "r2": 0.9207,
+      "train_time_sec": 0.02
+    },
+    {
+      "model": "RandomForest",
+      "mae": 663594.14,
+      "mape_pct": 8.53,
+      "r2": 0.9177,
+      "train_time_sec": 1.57
+    },
+    {
+      "model": "XGBoost",
+      "mae": 593290.21,
+      "mape_pct": 7.6,
+      "r2": 0.9353,
+      "train_time_sec": 0.26
+    }
+  ]
+}
